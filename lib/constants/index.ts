@@ -6,8 +6,8 @@ export const SERVER_URL =
   process.env.NEXT_PUBLIC_SERVER_URL || "https://localhost:3000";
 
 export const signUpDefaultValues = {
-  name: "olga",
-  email: "olga@olga.com",
+  name: "lucia",
+  email: "lucia@lucia.com",
   password: "123456",
   phone: "123456789",
   communicationMethod: "mail"

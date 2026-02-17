@@ -2,6 +2,7 @@
 import { Label } from "@radix-ui/react-label";
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 import { signUpDefaultValues } from "@/lib/constants";
@@ -9,10 +10,12 @@ import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
 
 export default function CredentialsSignUpForm() {
+  const router = useRouter();
   const [commMethod, setCommMethod] = useState<"mail" | "phone">(
     (signUpDefaultValues as any).communicationMethod ?? "mail",
   );
   const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   async function handleSumbit(evt: React.FormEvent<HTMLFormElement>) {
     evt.preventDefault();
@@ -21,52 +24,62 @@ export default function CredentialsSignUpForm() {
     const name = String(formData.get("name") || "").trim();
     const email = String(formData.get("email") || "").trim();
     const password = String(formData.get("password") || "");
+    const confirmPassword = String(formData.get("confirmPassword") || "");
     const phone = String(formData.get("phone") || "").trim();
-    const terms = formData.get("terms") === "on" || formData.get("terms") === "true";
+    const terms =
+      formData.get("terms") === "on" || formData.get("terms") === "true";
 
     // Validaciones de los campos del formulario
     if (!name || !password || !email) {
       setError("Por favor completa los campos obligatorios.");
       return;
     }
+
+    // Validar que las contraseñas coincidan
+    if (password !== confirmPassword) {
+      setError("Las contraseñas no coinciden.");
+      toast.error("Las contraseñas no coinciden.");
+      return;
+    }
+
     if (!terms) {
       setError("Debes aceptar los términos y condiciones.");
       return;
     }
     if (commMethod === "phone" && !phone) {
-      setError("Si eliges comunicación por teléfono debes proporcionar un número.");
+      setError(
+        "Si eliges comunicación por teléfono debes proporcionar un número.",
+      );
       return;
     }
 
+    setIsLoading(true);
     try {
-      await authClient.signUp.email(
-        {
-          email,
-          password,
-          name,
-          phone,
-          comms: commMethod,
-        },
-        {
-          onRequest: () => {},
-          onResponse: () => {},
-          onError: (ctx) => {
-            const msg = ctx?.error?.message || "Error al registrar";
-            setError(msg);
-            toast.error(msg);
-            console.log(msg);
-          },
-          onSuccess: () => {
-            setError(null);
-            toast.success("Registro correcto");
-            console.log("Registro correcto");
-          },
-        },
-      );
+      const result = await authClient.signUp.email({
+        email,
+        password,
+        name,
+        phone,
+        comms: commMethod,
+      });
+
+      if ((result as any)?.error) {
+        const msg = (result as any)?.error?.message || "Error al registrar";
+        setError(msg);
+        toast.error(msg);
+        setIsLoading(false);
+        return;
+      }
+
+      setError(null);
+      toast.success("Registro correcto");
+      setIsLoading(false);
+      router.push("/profile");
     } catch (err: any) {
       const msg = err?.message || "Error inesperado";
       setError(msg);
       toast.error(msg);
+      setIsLoading(false);
     }
   }
 
@@ -95,7 +108,9 @@ export default function CredentialsSignUpForm() {
         </div>
 
         <div>
-          <Label htmlFor="phone">Phone <span className="text-muted-foreground">(Optional)</span></Label>
+          <Label htmlFor="phone">
+            Phone <span className="text-muted-foreground">(Optional)</span>
+          </Label>
           <Input
             id="phone"
             name="phone"
@@ -127,7 +142,10 @@ export default function CredentialsSignUpForm() {
         <div className="space-x-2">
           <Input id="terms" name="terms" type="checkbox" className="size-4" />
           <Label htmlFor="terms">
-            I agree to the <a href="/terms" className="underline">Terms and Conditions</a>
+            I agree to the{" "}
+            <a href="/terms" className="underline">
+              Terms and Conditions
+            </a>
           </Label>
         </div>
         <div>
@@ -156,13 +174,21 @@ export default function CredentialsSignUpForm() {
           </div>
         </div>
         <div>
-          <Button className="w-full" type="submit">Sign Up</Button>
+          <Button className="w-full" type="submit" disabled={isLoading}>
+            {isLoading ? "Registrando..." : "Sign Up"}
+          </Button>
           {error && (
-            <div className="text-sm text-destructive mt-2 text-center">{error}</div>
+            <div className="text-sm text-destructive mt-2 text-center">
+              {error}
+            </div>
           )}
           <div className="mt-2 text-center">
-            <span className="text-muted-foreground">Aun no tienes una cuenta? </span>
-            <Link href="/sign-in" className="underline text-muted-foreground">Sign in</Link>
+            <span className="text-muted-foreground">
+              ¿Ya tienes una cuenta?{" "}
+            </span>
+            <Link href="/sign-in" className="underline text-muted-foreground">
+              Sign in
+            </Link>
           </div>
         </div>
       </div>

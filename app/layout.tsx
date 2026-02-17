@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import {APP_NAME, APP_DESCRIPTION, SERVER_URL} from "@/lib/constants";
+import { APP_NAME, APP_DESCRIPTION, SERVER_URL } from "@/lib/constants";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
 
@@ -10,11 +10,10 @@ const interFont = Inter({
   subsets: ["latin"],
 });
 
-
 export const metadata: Metadata = {
   title: APP_NAME,
   description: APP_DESCRIPTION,
-  metadataBase: new URL(SERVER_URL)
+  metadataBase: new URL(SERVER_URL),
 };
 
 export default function MainLayout({
@@ -22,12 +21,10 @@ export default function MainLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const temas = ['system', 'light', 'dark', 'elegant'];
+  const temas = ["system", "light", "dark", "bubblegum"];
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${interFont.className} antialiased`}
-      >
+      <body className={`${interFont.className} antialiased`}>
         <ThemeProvider
           value={Object.fromEntries(temas.map((t) => [t, t]))}
           attribute={"class"}
@@ -36,7 +33,7 @@ export default function MainLayout({
           disableTransitionOnChange
         >
           {children}
-          <Toaster richColors expand closeButton position="top-center"/>
+          <Toaster richColors expand closeButton position="top-center" />
         </ThemeProvider>
       </body>
     </html>

@@ -1,6 +1,7 @@
 "use client";
 import { Label } from "@radix-ui/react-label";
 import React from "react";
+import Link from "next/link";
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 import { signUpDefaultValues } from "@/lib/constants";
@@ -65,6 +66,10 @@ export default function CredentialsSignInForm({
             Sign In
           </Button>
         </div>
+        <div className="mt-2 text-center">
+            <span className="text-muted-foreground">¿Aun no tienes una cuenta? </span>
+            <Link href="/sign-up" className="underline text-muted-foreground">Sign up</Link>
+          </div>
       </div>
     </form>
   );
