@@ -21,7 +21,7 @@ export default function MainLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const temas = ["system", "light", "dark", "bubblegum"];
+  const temas = ["system", "light", "dark", "cyberpunk"];
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${interFont.className} antialiased`}>

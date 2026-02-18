@@ -13,7 +13,7 @@ export default function ModeToggle() {
   }, []);
   //si no hay nada, no dibujara nada
   if (!mounted) return null;
-  const temas = ["system", "light", "dark", "bubblegum"];
+  const temas = ["system", "light", "dark", "cyberpunk"];
   const cycleTheme = () => {
     const t = typeof theme === "string" ? theme : "system";
     if (t === "system") {
@@ -22,7 +22,7 @@ export default function ModeToggle() {
       setTheme(temas[2]);
     } else if (t === "dark") {
       setTheme(temas[3]);
-    } else if (t === "bubblegum") {
+    } else if (t === "cyberpunk") {
       setTheme(temas[0]);
     }
   };

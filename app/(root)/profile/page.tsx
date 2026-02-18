@@ -17,22 +17,25 @@ export default function ProfilePage() {
   console.log(session);
   if (!session) {
     return (
-    <div className="space-x-4">
-      <h1 className="mb-4">You are not Authorized</h1>
-      <Button asChild variant={"destructive"}>
-        <Link href={"/sign-in"}>Sign In</Link>
-      </Button>
-      <Button asChild variant={"default"}>
-        <Link href={"/"}>Go Home</Link>
-      </Button>
-    </div>
+      <div className="space-x-4">
+        <h1 className="mb-4">You are not Authorized</h1>
+        <Button asChild variant={"destructive"}>
+          <Link href={"/sign-in"}>Sign In</Link>
+        </Button>
+        <Button asChild variant={"default"}>
+          <Link href={"/"}>Go Home</Link>
+        </Button>
+      </div>
     );
   }
 
   return (
     <section id="profile" className="container mx-auto">
-      <div className="space-y-8">
+      <div className="space-y-8 flex items-center justify-between">
         <h1 className="text-3xl font-bold">Profile</h1>
+        <Button asChild>
+          <Link href="/">Ir a inicio</Link>
+        </Button>
       </div>
       <pre className="text-sm overflow-clip">
         {!!session ? JSON.stringify(session, null, 2) : "UNAUTHORIZED"}

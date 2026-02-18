@@ -1,8 +1,10 @@
-import React from 'react';
+import React from "react";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { getUsersTable } from "@/lib/actions/user.actions";
 import UserTable from "@/components/admin/user-table";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default async function UserPage({
   searchParams,
@@ -12,9 +14,16 @@ export default async function UserPage({
   const session = await auth.api.getSession({
     headers: await headers(),
   });
-  
+
   if (!session || session.user.role !== "admin") {
-    return <div>NO AUTORIZADO</div>;
+    return (
+      <div className="space-y-4">
+        <p>NO AUTORIZADO</p>
+        <Button asChild>
+          <Link href="/">Ir a inicio</Link>
+        </Button>
+      </div>
+    );
   }
 
   const { page = 1, pageSize = 10 } = await searchParams;
@@ -28,6 +37,9 @@ export default async function UserPage({
       <div className="px-8 py-16 container mx-auto max-w-screen space-y-8">
         <div className="flex justify-between">
           <h1 className="font-bold text-2xl">User Management</h1>
+          <Button asChild>
+            <Link href="/">Ir a inicio</Link>
+          </Button>
         </div>
         <UserTable
           users={data}

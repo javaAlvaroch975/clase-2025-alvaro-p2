@@ -1,18 +1,18 @@
 services:
   postgres:
     image: postgres:18
-    container_name: lucia
+    container_name: alvaro
     restart: always
     environment:
       POSTGRES_DB: prostore
-      POSTGRES_USER: lucia
+      POSTGRES_USER: alvaro
       POSTGRES_PASSWORD: a
     ports:
       - "5433:5432"
     networks:
       - prisma-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U lucia -d prostore"]
+      test: ["CMD-SHELL", "pg_isready -U alvaro -d prostore"]
       interval: 5s
       timeout: 2s
       retries: 20
